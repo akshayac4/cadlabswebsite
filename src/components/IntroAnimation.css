@@ -1,0 +1,80 @@
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.intro-phase-exit {
+  opacity: 0;
+}
+
+.intro-mark {
+  width: min(64vw, 520px);
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.25s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 768px) {
+  .intro-mark {
+    width: min(72vw, 320px);
+  }
+}
+
+.intro-mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.intro-phase-hold .intro-mark,
+.intro-phase-split .intro-mark,
+.intro-phase-settle .intro-mark,
+.intro-phase-exit .intro-mark {
+  opacity: 1;
+}
+
+.intro-phase-hold .intro-mark,
+.intro-phase-split .intro-mark {
+  transform: scale(1);
+}
+
+.intro-piece {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.intro-phase-split .intro-piece-c,
+.intro-phase-settle .intro-piece-c {
+  transform: translateX(-4400px);
+  opacity: 0;
+}
+
+.intro-phase-split .intro-piece-d,
+.intro-phase-settle .intro-piece-d {
+  transform: translateX(4400px);
+  opacity: 0;
+}
+
+.intro-phase-settle .intro-mark,
+.intro-phase-exit .intro-mark {
+  transform: translate(calc(-50vw + 40px), calc(-50vh + 16px)) scale(0.05);
+}
+
+@media (max-width: 768px) {
+  .intro-phase-settle .intro-mark,
+  .intro-phase-exit .intro-mark {
+    transform: translate(calc(-50vw + 28px), calc(-50vh + 12px)) scale(0.082);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay {
+    display: none;
+  }
+}

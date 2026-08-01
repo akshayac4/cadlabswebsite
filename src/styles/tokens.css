@@ -1,0 +1,71 @@
+/* Design tokens — Apple-style redesign. Single source of truth for color, type, spacing, motion. */
+
+:root {
+  /* ---- Color: light sections ---- */
+  --bg-light: #ffffff;
+  --surface-light: #f5f5f7;
+  --text-light-primary: #1d1d1f;
+  --text-light-secondary: #6e6e73;
+  --border-light: #d2d2d7;
+
+  /* ---- Color: dark sections ---- */
+  --bg-dark: #000000;
+  --surface-dark: #1d1d1f;
+  --text-dark-primary: #f5f5f7;
+  --text-dark-secondary: #86868b;
+  --border-dark: #424245;
+
+  /* ---- Brand accent (restrained — one color for UI, gradient reserved for the mark) ---- */
+  --accent: #2f6bff;
+  --accent-hover: #1d4ed8;
+  --accent-rgb: 47, 107, 255;
+  --mark-gradient: linear-gradient(135deg, #2f6bff 0%, #8b3bf8 100%);
+
+  /* ---- Type ---- */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  --text-hero: clamp(2.25rem, 1.4rem + 5vw, 5.5rem);
+  --text-display: clamp(2rem, 1.6rem + 2.2vw, 3.5rem);
+  --text-headline: clamp(1.5rem, 1.3rem + 1vw, 2.25rem);
+  --text-body-lg: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  --text-body: 1.0625rem;
+  --text-caption: 0.875rem;
+  --text-eyebrow: 0.8125rem;
+
+  --tracking-tight: -0.03em;
+  --tracking-snug: -0.015em;
+  --tracking-wide: 0.08em;
+
+  --line-tight: 1.05;
+  --line-snug: 1.2;
+  --line-body: 1.6;
+
+  /* ---- Spacing scale ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* ---- Radius ---- */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 980px;
+
+  /* ---- Motion ---- */
+  --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --duration-fast: 0.3s;
+  --duration-base: 0.6s;
+  --duration-slow: 0.9s;
+
+  /* ---- Layout ---- */
+  --nav-height: 52px;
+  --nav-height-mobile: 48px;
+  --container-max: 1200px;
+}

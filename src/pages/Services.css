@@ -1,0 +1,327 @@
+.services-hero {
+  padding: calc(var(--nav-height) + var(--space-16)) 0 var(--space-16);
+}
+
+.hero-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-inner .display {
+  margin: var(--space-2) 0 var(--space-4);
+}
+
+.trust-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--border-dark);
+  width: 100%;
+}
+
+.trust-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.trust-val {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-snug);
+  margin-bottom: 0.25rem;
+}
+
+.trust-label {
+  font-size: 0.75rem;
+}
+
+/* ---- Platform section theming ---- */
+.platform-theme {
+  --section-accent: var(--accent);
+}
+
+.salesforce-theme {
+  --section-accent: #00A1E0;
+}
+
+.odoo-theme {
+  --section-accent: #9c7a94;
+}
+
+.services-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-8);
+  margin-bottom: var(--space-12);
+  flex-wrap: wrap;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--section-accent);
+  margin-bottom: var(--space-2);
+}
+
+.btn-theme {
+  background: var(--section-accent);
+  color: #fff;
+}
+
+.btn-theme:hover {
+  filter: brightness(0.92);
+}
+
+/* ---- Featured card + supporting row list ---- */
+.services-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--space-12);
+  margin-bottom: var(--space-12);
+  align-items: start;
+}
+
+.feature-card {
+  padding: var(--space-8);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+}
+
+.section-dark .feature-card {
+  border-color: var(--border-dark);
+}
+
+.featured-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--section-accent);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: var(--space-4);
+}
+
+.section-light .featured-badge,
+.section-surface .featured-badge {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.feature-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+.tech-tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+
+.tech-tag-pill {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-light);
+  color: var(--text-light-secondary);
+}
+
+.section-dark .tech-tag-pill {
+  border-color: var(--border-dark);
+  color: var(--text-dark-secondary);
+}
+
+.learn-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  color: var(--section-accent);
+  transition: gap var(--duration-fast) var(--ease-apple);
+}
+
+.learn-more-link:hover {
+  gap: 0.65rem;
+}
+
+/* ---- Success snapshot highlight strip (shared pattern with Home's GST strip) ---- */
+.highlight-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  padding: var(--space-6) var(--space-8);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+}
+
+.section-dark .highlight-strip {
+  border-color: var(--border-dark);
+}
+
+.highlight-icon {
+  margin-bottom: 0;
+  flex-shrink: 0;
+  color: var(--section-accent);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.section-light .highlight-icon,
+.section-surface .highlight-icon {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.highlight-copy {
+  flex: 1;
+  min-width: 220px;
+}
+
+.highlight-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--section-accent);
+  margin-bottom: 0.35rem;
+}
+
+.highlight-copy p {
+  margin: 0;
+  font-size: var(--text-caption);
+}
+
+/* ---- GST content grid ---- */
+.gst-content-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.gst-copy-row {
+  margin-bottom: var(--space-6);
+}
+
+.gst-copy-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--space-2);
+}
+
+.gst-feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.gst-feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.gst-feature-list li svg {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.gst-proof-callout {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.gst-proof-callout svg {
+  color: var(--accent);
+}
+
+.gst-proof-callout p {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-snug);
+  line-height: var(--line-snug);
+}
+
+/* ---- Final CTA actions ---- */
+.cta-band-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+@media (max-width: 1024px) {
+  .services-layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gst-content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .services-hero {
+    padding-top: calc(var(--nav-height-mobile) + var(--space-12));
+  }
+
+  .trust-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .services-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .services-section-header .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .highlight-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .cta-band-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .cta-band-actions .btn {
+    justify-content: center;
+  }
+}

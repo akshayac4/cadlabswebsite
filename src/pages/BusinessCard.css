@@ -1,0 +1,315 @@
+/* Digital Business Card Stylesheet */
+
+.card-page-wrapper {
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px 120px 16px;
+  background: var(--surface-light);
+}
+
+.card-container {
+  width: 100%;
+  max-width: 480px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  position: relative;
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+}
+
+/* Profile Section */
+.card-profile-section {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-avatar-container {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #ffffff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  background: var(--surface-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-profile-section h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-light-primary);
+  margin-bottom: 6px;
+  letter-spacing: var(--tracking-snug);
+}
+
+.card-designation {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.card-company {
+  font-size: 0.9375rem;
+  color: var(--text-light-secondary);
+  font-weight: 500;
+}
+
+/* Quick Actions Grid */
+.card-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.card-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  color: var(--text-light-primary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: transform var(--duration-fast) var(--ease-apple), border-color var(--duration-fast) var(--ease-apple);
+  text-align: center;
+  cursor: pointer;
+  min-height: 82px;
+}
+
+.card-action-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.card-action-btn svg {
+  color: var(--accent);
+}
+
+.card-action-btn-full {
+  grid-column: span 2;
+  flex-direction: row;
+  min-height: 54px;
+  padding: 14px;
+  gap: 10px;
+}
+
+/* About Section */
+.card-about-section h2 {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-light-primary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 6px;
+}
+
+.card-about-section p {
+  font-size: 0.9375rem;
+  color: var(--text-light-secondary);
+  line-height: var(--line-body);
+}
+
+/* Social Links styling */
+.card-social-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.card-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  color: var(--text-light-primary);
+  transition: transform var(--duration-fast) var(--ease-apple), border-color var(--duration-fast) var(--ease-apple);
+  cursor: pointer;
+}
+
+.card-social-icon:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Save Contact Button (Sticky Footer) */
+.sticky-save-wrapper {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: center;
+  z-index: 100;
+}
+
+.btn-save-contact {
+  width: 100%;
+  max-width: 480px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 1rem;
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-apple), background var(--duration-fast) var(--ease-apple);
+}
+
+.btn-save-contact:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+/* Error state styling */
+.card-error-container {
+  text-align: center;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 400px;
+}
+
+.card-error-container h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.card-error-container p {
+  color: var(--text-light-secondary);
+}
+
+/* Utilities */
+.card-share-toast {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text-light-primary);
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  z-index: 110;
+  animation: cardFadeIn 0.3s ease-out;
+}
+
+/* Logo Container */
+.card-logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.card-logo-img {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Entrance Animations */
+.card-animate-logo {
+  animation: cardFadeIn 400ms ease-out both;
+}
+
+.card-animate-avatar {
+  animation: cardSlideUpFade 500ms ease-out 150ms both;
+}
+
+.card-animate-text {
+  animation: cardSlideUpFadeSubtle 400ms ease-out 250ms both;
+}
+
+.card-animate-actions {
+  animation: cardSlideUpFadeSubtle 400ms ease-out 350ms both;
+}
+
+.card-animate-sticky-btn {
+  animation: cardScaleFade 400ms ease-out 500ms both;
+}
+
+/* Keyframes definitions */
+@keyframes cardFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cardSlideUpFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardSlideUpFadeSubtle {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardScaleFade {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Accessibility: prefers-reduced-motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  .card-animate-logo,
+  .card-animate-avatar,
+  .card-animate-text,
+  .card-animate-actions,
+  .card-animate-sticky-btn {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-page-wrapper {
+    padding: 16px 12px 100px 12px;
+  }
+
+  .card-container {
+    padding: 24px 16px;
+    gap: 24px;
+  }
+}

@@ -1,0 +1,370 @@
+/* Cross-cutting layout, section, button, and motion utilities shared across pages. */
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-main {
+  flex: 1;
+  margin-top: var(--nav-height);
+}
+
+@media (max-width: 768px) {
+  .site-main {
+    margin-top: var(--nav-height-mobile);
+  }
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-8);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--space-6);
+  }
+}
+
+/* ---- Section surfaces (Apple's alternating light/dark rhythm) ---- */
+.section {
+  padding: var(--space-32) 0;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: var(--space-24) 0;
+  }
+}
+
+.section-light {
+  background: var(--bg-light);
+  color: var(--text-light-primary);
+}
+
+.section-surface {
+  background: var(--surface-light);
+  color: var(--text-light-primary);
+}
+
+.section-dark {
+  background: var(--bg-dark);
+  color: var(--text-dark-primary);
+}
+
+.section-dark-surface {
+  background: var(--surface-dark);
+  color: var(--text-dark-primary);
+}
+
+.section-dark .text-secondary,
+.section-dark-surface .text-secondary {
+  color: var(--text-dark-secondary);
+}
+
+.section-light .text-secondary,
+.section-surface .text-secondary {
+  color: var(--text-light-secondary);
+}
+
+.section-dark .border-hair,
+.section-dark-surface .border-hair {
+  border-color: var(--border-dark);
+}
+
+.section-light .border-hair,
+.section-surface .border-hair {
+  border-color: var(--border-light);
+}
+
+/* ---- Typography helpers ---- */
+.eyebrow {
+  display: block;
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--space-4);
+}
+
+.display {
+  font-size: var(--text-display);
+  letter-spacing: var(--tracking-tight);
+}
+
+.headline {
+  font-size: var(--text-headline);
+}
+
+.body-lg {
+  font-size: var(--text-body-lg);
+  font-weight: 400;
+  line-height: var(--line-snug);
+}
+
+.text-gradient {
+  background: var(--mark-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-apple), background var(--duration-fast) var(--ease-apple), border-color var(--duration-fast) var(--ease-apple), color var(--duration-fast) var(--ease-apple);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-ghost-light {
+  background: transparent;
+  color: var(--text-light-primary);
+  border-color: var(--border-light);
+}
+
+.btn-ghost-light:hover {
+  border-color: var(--text-light-primary);
+}
+
+.btn-ghost-dark {
+  background: transparent;
+  color: var(--text-dark-primary);
+  border-color: var(--border-dark);
+}
+
+.btn-ghost-dark:hover {
+  border-color: var(--text-dark-primary);
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: var(--text-body);
+}
+
+.link-arrow svg {
+  transition: transform var(--duration-fast) var(--ease-apple);
+}
+
+.link-arrow:hover svg {
+  transform: translateX(4px);
+}
+
+/* ---- Card primitive (reused across Home/Services/Projects) ---- */
+.card {
+  padding: var(--space-8);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: var(--bg-light);
+  transition: transform var(--duration-fast) var(--ease-apple), border-color var(--duration-fast) var(--ease-apple);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--text-light-secondary);
+}
+
+.section-surface .card {
+  background: var(--bg-light);
+}
+
+.section-dark .card,
+.section-dark-surface .card {
+  background: var(--surface-dark);
+  border-color: var(--border-dark);
+}
+
+.section-dark .card:hover,
+.section-dark-surface .card:hover {
+  border-color: var(--text-dark-secondary);
+}
+
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  margin-bottom: var(--space-6);
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.1);
+}
+
+.card-title {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+  letter-spacing: var(--tracking-snug);
+}
+
+.card-body {
+  font-size: var(--text-caption);
+  line-height: var(--line-body);
+}
+
+/* ---- Scroll-reveal motion system (driven by ScrollMotion.jsx) ---- */
+.motion-active .motion-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.975);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.motion-active .motion-reveal.motion-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.motion-reduced .motion-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* ---- Row / list primitives (lighter-weight alternative to boxed cards) ---- */
+.row-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.row-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--border-light);
+  transition: padding-left var(--duration-fast) var(--ease-apple);
+}
+
+.section-dark .row-item,
+.section-dark-surface .row-item {
+  border-top-color: var(--border-dark);
+}
+
+.row-item:hover {
+  padding-left: var(--space-2);
+}
+
+.row-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.1);
+  transition: transform var(--duration-fast) var(--ease-apple);
+}
+
+.row-item:hover .row-icon {
+  transform: scale(1.08);
+}
+
+.row-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  letter-spacing: var(--tracking-snug);
+}
+
+.row-body {
+  font-size: var(--text-caption);
+  line-height: var(--line-body);
+}
+
+/* ---- Compact tiles (for grids that need to feel lighter than .card) ---- */
+.tile {
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  transition: background var(--duration-fast) var(--ease-apple), transform var(--duration-fast) var(--ease-apple);
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+}
+
+.section-light .tile:hover,
+.section-surface .tile:hover {
+  background: var(--surface-light);
+}
+
+.section-dark .tile:hover,
+.section-dark-surface .tile:hover {
+  background: var(--bg-dark);
+}
+
+.tile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  margin-bottom: var(--space-4);
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.1);
+}
+
+/* ---- Brand icon badge (recurring small motif above hero headings) ---- */
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  margin-bottom: var(--space-6);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.section-light .brand-badge,
+.section-surface .brand-badge {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: var(--border-light);
+}
+
+.brand-badge img {
+  width: 22px;
+  height: 22px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 var(--space-6);
+  }
+}
