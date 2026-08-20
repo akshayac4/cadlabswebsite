@@ -16,8 +16,8 @@ const STATS = [
 
 const HERO_WORDS = [
   'Not Your Spreadsheets',
+  'Not Your Busywork',
   'Not Your Guesswork',
-  'Not Your Manual Work',
   'Not Your Data Silos',
 ];
 
@@ -172,9 +172,9 @@ export default function Home() {
             <HeroCyclingWord />
           </h1>
           <p className="hero-subtitle text-secondary">
-            We build the CRM and ERP systems — powered by Salesforce and Odoo — that take the
-            manual work off your team's plate, so sales close faster, orders don't fall through
-            the cracks, and you always know what's happening in your business.
+            We design and implement the CRM and ERP systems that run your operations — built on
+            Salesforce and Odoo. Less manual work, cleaner data, and one clear view of everything
+            you run.
           </p>
           <div className="hero-actions">
             <Link to="/services" className="btn btn-primary">
